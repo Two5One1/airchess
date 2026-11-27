@@ -1,0 +1,161 @@
+@import 'chessground/assets/chessground.base.css';
+
+/*
+ * The squares are drawn with a gradient from the theme's board colours, so Day, Night and every
+ * board choice in Settings work without image files. Top-left (a8) is a light square.
+ */
+.cg-wrap cg-board {
+	background-color: var(--board-light);
+	background-image: conic-gradient(
+		var(--board-dark) 0deg 90deg,
+		var(--board-light) 90deg 180deg,
+		var(--board-dark) 180deg 270deg,
+		var(--board-light) 270deg 360deg
+	);
+	background-size: 25% 25%;
+	border-radius: var(--radius-board);
+}
+
+/* Highlights. Each uses its own shape so none depends on colour alone. */
+cg-board square.last-move {
+	background-color: rgb(242 179 61 / 0.42);
+}
+
+cg-board square.selected {
+	background-color: rgb(29 94 154 / 0.38);
+}
+
+cg-board square.move-dest {
+	background: radial-gradient(rgb(19 36 61 / 0.38) 19%, transparent 20%);
+}
+
+cg-board square.move-dest:hover {
+	background: rgb(29 94 154 / 0.3);
+}
+
+cg-board square.oc.move-dest {
+	background: radial-gradient(transparent 0%, transparent 79%, rgb(19 36 61 / 0.35) 80%);
+}
+
+cg-board square.check {
+	background: radial-gradient(
+		ellipse at center,
+		rgb(194 51 44 / 0.95) 0%,
+		rgb(194 51 44 / 0.6) 30%,
+		transparent 70%
+	);
+}
+
+/* Coordinates sit inside the board edge, in the opposite square colour. */
+.cg-wrap coords {
+	font-family: var(--font-ui);
+	font-size: clamp(9px, 1.6vmin, 12px);
+	font-weight: 600;
+	user-select: none;
+}
+
+.cg-wrap coords.ranks {
+	left: 3px;
+	top: 3px;
+	height: 100%;
+	width: 12px;
+}
+
+.cg-wrap coords.files {
+	bottom: 1px;
+	left: 0;
+	text-align: right;
+}
+
+.cg-wrap coords.files coord {
+	padding-right: 4px;
+}
+
+.cg-wrap.orientation-white coords.ranks coord:nth-child(odd),
+.cg-wrap.orientation-white coords.files coord:nth-child(even),
+.cg-wrap.orientation-black coords.ranks coord:nth-child(even),
+.cg-wrap.orientation-black coords.files coord:nth-child(odd) {
+	color: var(--board-light);
+}
+
+.cg-wrap.orientation-white coords.ranks coord:nth-child(even),
+.cg-wrap.orientation-white coords.files coord:nth-child(odd),
+.cg-wrap.orientation-black coords.ranks coord:nth-child(odd),
+.cg-wrap.orientation-black coords.files coord:nth-child(even) {
+	color: var(--board-dark);
+}
+
+/* Piece sets. */
+.set-airchess piece.pawn.white {
+	background-image: url('/pieces/airchess/wP.svg');
+}
+.set-airchess piece.knight.white {
+	background-image: url('/pieces/airchess/wN.svg');
+}
+.set-airchess piece.bishop.white {
+	background-image: url('/pieces/airchess/wB.svg');
+}
+.set-airchess piece.rook.white {
+	background-image: url('/pieces/airchess/wR.svg');
+}
+.set-airchess piece.queen.white {
+	background-image: url('/pieces/airchess/wQ.svg');
+}
+.set-airchess piece.king.white {
+	background-image: url('/pieces/airchess/wK.svg');
+}
+.set-airchess piece.pawn.black {
+	background-image: url('/pieces/airchess/bP.svg');
+}
+.set-airchess piece.knight.black {
+	background-image: url('/pieces/airchess/bN.svg');
+}
+.set-airchess piece.bishop.black {
+	background-image: url('/pieces/airchess/bB.svg');
+}
+.set-airchess piece.rook.black {
+	background-image: url('/pieces/airchess/bR.svg');
+}
+.set-airchess piece.queen.black {
+	background-image: url('/pieces/airchess/bQ.svg');
+}
+.set-airchess piece.king.black {
+	background-image: url('/pieces/airchess/bK.svg');
+}
+
+.set-cburnett piece.pawn.white {
+	background-image: url('/pieces/cburnett/wP.svg');
+}
+.set-cburnett piece.knight.white {
+	background-image: url('/pieces/cburnett/wN.svg');
+}
+.set-cburnett piece.bishop.white {
+	background-image: url('/pieces/cburnett/wB.svg');
+}
+.set-cburnett piece.rook.white {
+	background-image: url('/pieces/cburnett/wR.svg');
+}
+.set-cburnett piece.queen.white {
+	background-image: url('/pieces/cburnett/wQ.svg');
+}
+.set-cburnett piece.king.white {
+	background-image: url('/pieces/cburnett/wK.svg');
+}
+.set-cburnett piece.pawn.black {
+	background-image: url('/pieces/cburnett/bP.svg');
+}
+.set-cburnett piece.knight.black {
+	background-image: url('/pieces/cburnett/bN.svg');
+}
+.set-cburnett piece.bishop.black {
+	background-image: url('/pieces/cburnett/bB.svg');
+}
+.set-cburnett piece.rook.black {
+	background-image: url('/pieces/cburnett/bR.svg');
+}
+.set-cburnett piece.queen.black {
+	background-image: url('/pieces/cburnett/bQ.svg');
+}
+.set-cburnett piece.king.black {
+	background-image: url('/pieces/cburnett/bK.svg');
+}

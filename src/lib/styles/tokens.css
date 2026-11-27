@@ -1,0 +1,222 @@
+/*
+ * AirChess design tokens.
+ * Day and Night are the light and dark themes. Every colour pairing used for text
+ * was checked against WCAG AA (see AIRCHESS-PLAN.md section 4.2).
+ */
+
+:root {
+	--font-ui: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+	/* Type scale: fluid between phone and PC widths. */
+	--text-xs: 0.8125rem;
+	--text-sm: 0.875rem;
+	--text-md: 1rem;
+	--text-lg: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+	--text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+	--text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+
+	/* Spacing scale. */
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.5rem;
+	--space-6: 2rem;
+	--space-7: 3rem;
+	--space-8: 4.5rem;
+
+	/* Shapes: soft panels like clouds, crisp board because it is a precise tool. */
+	--radius-control: 6px;
+	--radius-panel: 14px;
+	--radius-board: 4px;
+
+	--tap: 44px;
+	--header-h: 60px;
+	--bottom-bar-h: 64px;
+
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root,
+[data-theme='day'] {
+	color-scheme: light;
+
+	--sky-top: #7db9e8;
+	--sky-horizon: #d8ecfa;
+
+	--surface-1: #ffffff;
+	--surface-2: #f2f7fc;
+	--surface-hover: #e6eff8;
+
+	--text: #13243d;
+	--text-muted: #4a5b73;
+
+	--action: #1d5e9a;
+	--action-hover: #174d80;
+	--action-text: #ffffff;
+	--link: #1d5e9a;
+
+	--accent: #f2b33d;
+	--accent-text: #13243d;
+
+	/* Boundaries of inputs and controls need 3:1 against the panel. */
+	--control-border: #6b7d96;
+	--divider: #d5e1ee;
+
+	--focus: #13243d;
+
+	/* Chart series colour, checked with the dataviz validator against the panel (Day). */
+	--series-1: #1d5e9a;
+
+	--sky-board-light: #e8f2fb;
+	--sky-board-dark: #86b3da;
+	--board-light: var(--sky-board-light);
+	--board-dark: var(--sky-board-dark);
+
+	--shadow-float: 0 10px 30px rgb(19 36 61 / 0.18), 0 2px 6px rgb(19 36 61 / 0.12);
+
+	/* Evaluation sky: White's share is day, Black's share is night. */
+	--eval-day-top: #fdfaf0;
+	--eval-day-bottom: #cfe6f8;
+	--eval-night-top: #0a1530;
+	--eval-night-bottom: #22335e;
+
+	/*
+	 * Move labels: clear-sky colours for good moves, storm colours for bad ones.
+	 * Badge marks sit on the fill; rings keep light fills at 3:1 against the panel.
+	 */
+	--label-brilliant: #f2b33d;
+	--label-brilliant-mark: #13243d;
+	--label-brilliant-ring: #a06c0e;
+	--label-great: #2f78c4;
+	--label-great-mark: #ffffff;
+	--label-best: #18866a;
+	--label-best-mark: #ffffff;
+	--label-excellent: #3e9c7f;
+	--label-excellent-mark: #ffffff;
+	--label-good: #6e86a3;
+	--label-good-mark: #ffffff;
+	--label-book: #8c7256;
+	--label-book-mark: #ffffff;
+	--label-inaccuracy: #f3a25a;
+	--label-inaccuracy-mark: #13243d;
+	--label-inaccuracy-ring: #b0632a;
+	--label-mistake: #e07a2f;
+	--label-mistake-mark: #13243d;
+	--label-miss: #e0584f;
+	--label-miss-mark: #13243d;
+	--label-blunder: #c2332c;
+	--label-blunder-mark: #ffffff;
+	--label-forced: #6e86a3;
+	--label-forced-mark: #ffffff;
+
+	/* Sky details */
+	--sun: #f2b33d;
+	--sun-halo: rgb(242 179 61 / 0.28);
+	--cloud: #ffffff;
+	--cloud-shadow: rgb(19 36 61 / 0.16);
+}
+
+[data-theme='night'] {
+	color-scheme: dark;
+
+	--sky-top: #0a1530;
+	--sky-horizon: #1b2a50;
+
+	--surface-1: #121f3d;
+	--surface-2: #1a2950;
+	--surface-hover: #22335e;
+
+	--text: #e6edf7;
+	--text-muted: #a9b6cc;
+
+	--action: #8cc2f0;
+	--action-hover: #a8d2f5;
+	--action-text: #0a1530;
+	--link: #8cc2f0;
+
+	--accent: #f2c66d;
+	--accent-text: #0a1530;
+
+	--control-border: #7086ad;
+	--divider: #2a3b66;
+
+	--focus: #f2c66d;
+
+	/* Chart series colour for Night: more saturated than the action colour so it reads as data. */
+	--series-1: #3d97e0;
+
+	/* Dark squares kept light enough that night-navy pieces stand out (3.5:1). */
+	--sky-board-light: #c4d0e3;
+	--sky-board-dark: #6a80a8;
+	--board-light: var(--sky-board-light);
+	--board-dark: var(--sky-board-dark);
+
+	--shadow-float: 0 12px 32px rgb(0 0 0 / 0.45), 0 2px 6px rgb(0 0 0 / 0.35);
+
+	--eval-day-top: #fdfaf0;
+	--eval-day-bottom: #cfe6f8;
+	--eval-night-top: #050b1c;
+	--eval-night-bottom: #22335e;
+
+	--label-brilliant: #f2c66d;
+	--label-brilliant-mark: #0a1530;
+	--label-brilliant-ring: #f2c66d;
+	--label-great: #6fa8e8;
+	--label-great-mark: #0a1530;
+	--label-best: #3dba94;
+	--label-best-mark: #0a1530;
+	--label-excellent: #6cc9aa;
+	--label-excellent-mark: #0a1530;
+	--label-good: #95a9c4;
+	--label-good-mark: #0a1530;
+	--label-book: #b89a78;
+	--label-book-mark: #0a1530;
+	--label-inaccuracy: #f5b272;
+	--label-inaccuracy-mark: #0a1530;
+	--label-inaccuracy-ring: #f5b272;
+	--label-mistake: #ee8c45;
+	--label-mistake-mark: #0a1530;
+	--label-miss: #f07a70;
+	--label-miss-mark: #0a1530;
+	--label-blunder: #f05a52;
+	--label-blunder-mark: #0a1530;
+	--label-forced: #95a9c4;
+	--label-forced-mark: #0a1530;
+
+	--moon: #f4ecd2;
+	--moon-halo: rgb(244 236 210 / 0.14);
+	--star: #f4f1e6;
+	--cloud: #2b3c68;
+	--cloud-shadow: rgb(0 0 0 / 0.35);
+}
+
+/*
+ * Board colours chosen in Settings. "sky" uses the theme's own board above.
+ * The classic boards keep the same colours in Day and Night.
+ */
+[data-board='sky'] {
+	--board-light: var(--sky-board-light);
+	--board-dark: var(--sky-board-dark);
+}
+
+[data-board='green'] {
+	--board-light: #eeeed2;
+	--board-dark: #769656;
+}
+
+[data-board='brown'] {
+	--board-light: #f0d9b5;
+	--board-dark: #b58863;
+}
+
+[data-board='grey'] {
+	--board-light: #e3e6ea;
+	--board-dark: #8c96a3;
+}
+
+/* Squares 3:1 apart, and black pieces still 4.6:1 on dark squares. */
+[data-board='contrast'] {
+	--board-light: #ffffff;
+	--board-dark: #7396c2;
+}

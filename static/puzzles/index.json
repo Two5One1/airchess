@@ -1,0 +1,411 @@
+{
+ "source": "Lichess puzzle database, database.lichess.org (CC0)",
+ "built": "2026-11-27",
+ "filters": {
+  "MIN_POPULARITY": 85,
+  "MIN_PLAYS": 500,
+  "MAX_DEVIATION": 85,
+  "PER_BAND": 6000
+ },
+ "total": 125146,
+ "bands": [
+  {
+   "band": 400,
+   "count": 134
+  },
+  {
+   "band": 500,
+   "count": 1279
+  },
+  {
+   "band": 600,
+   "count": 5200
+  },
+  {
+   "band": 700,
+   "count": 6000
+  },
+  {
+   "band": 800,
+   "count": 6000
+  },
+  {
+   "band": 900,
+   "count": 6000
+  },
+  {
+   "band": 1000,
+   "count": 6000
+  },
+  {
+   "band": 1100,
+   "count": 6000
+  },
+  {
+   "band": 1200,
+   "count": 6000
+  },
+  {
+   "band": 1300,
+   "count": 6000
+  },
+  {
+   "band": 1400,
+   "count": 6000
+  },
+  {
+   "band": 1500,
+   "count": 6000
+  },
+  {
+   "band": 1600,
+   "count": 6000
+  },
+  {
+   "band": 1700,
+   "count": 6000
+  },
+  {
+   "band": 1800,
+   "count": 6000
+  },
+  {
+   "band": 1900,
+   "count": 6000
+  },
+  {
+   "band": 2000,
+   "count": 6000
+  },
+  {
+   "band": 2100,
+   "count": 6000
+  },
+  {
+   "band": 2200,
+   "count": 6000
+  },
+  {
+   "band": 2300,
+   "count": 6000
+  },
+  {
+   "band": 2400,
+   "count": 6000
+  },
+  {
+   "band": 2500,
+   "count": 6000
+  },
+  {
+   "band": 2600,
+   "count": 3784
+  },
+  {
+   "band": 2700,
+   "count": 731
+  },
+  {
+   "band": 2800,
+   "count": 15
+  },
+  {
+   "band": 2900,
+   "count": 3
+  }
+ ],
+ "themes": [
+  {
+   "id": "endgame",
+   "count": 61884
+  },
+  {
+   "id": "middlegame",
+   "count": 57099
+  },
+  {
+   "id": "short",
+   "count": 56060
+  },
+  {
+   "id": "crushing",
+   "count": 53401
+  },
+  {
+   "id": "long",
+   "count": 39094
+  },
+  {
+   "id": "advantage",
+   "count": 38205
+  },
+  {
+   "id": "mate",
+   "count": 32726
+  },
+  {
+   "id": "master",
+   "count": 17963
+  },
+  {
+   "id": "fork",
+   "count": 16295
+  },
+  {
+   "id": "veryLong",
+   "count": 15395
+  },
+  {
+   "id": "oneMove",
+   "count": 13787
+  },
+  {
+   "id": "mateIn1",
+   "count": 13777
+  },
+  {
+   "id": "mateIn2",
+   "count": 13101
+  },
+  {
+   "id": "sacrifice",
+   "count": 11918
+  },
+  {
+   "id": "kingsideAttack",
+   "count": 10222
+  },
+  {
+   "id": "defensiveMove",
+   "count": 9401
+  },
+  {
+   "id": "advancedPawn",
+   "count": 9141
+  },
+  {
+   "id": "pin",
+   "count": 8839
+  },
+  {
+   "id": "discoveredAttack",
+   "count": 7097
+  },
+  {
+   "id": "quietMove",
+   "count": 6990
+  },
+  {
+   "id": "rookEndgame",
+   "count": 6789
+  },
+  {
+   "id": "opening",
+   "count": 6163
+  },
+  {
+   "id": "deflection",
+   "count": 6155
+  },
+  {
+   "id": "pawnEndgame",
+   "count": 6004
+  },
+  {
+   "id": "attraction",
+   "count": 5841
+  },
+  {
+   "id": "exposedKing",
+   "count": 4929
+  },
+  {
+   "id": "hangingPiece",
+   "count": 4785
+  },
+  {
+   "id": "mateIn3",
+   "count": 4432
+  },
+  {
+   "id": "promotion",
+   "count": 3307
+  },
+  {
+   "id": "skewer",
+   "count": 3029
+  },
+  {
+   "id": "discoveredCheck",
+   "count": 2852
+  },
+  {
+   "id": "backRankMate",
+   "count": 2281
+  },
+  {
+   "id": "bishopEndgame",
+   "count": 2040
+  },
+  {
+   "id": "clearance",
+   "count": 2037
+  },
+  {
+   "id": "queensideAttack",
+   "count": 1916
+  },
+  {
+   "id": "zugzwang",
+   "count": 1823
+  },
+  {
+   "id": "masterVsMaster",
+   "count": 1759
+  },
+  {
+   "id": "trappedPiece",
+   "count": 1613
+  },
+  {
+   "id": "intermezzo",
+   "count": 1608
+  },
+  {
+   "id": "queenEndgame",
+   "count": 1443
+  },
+  {
+   "id": "knightEndgame",
+   "count": 1290
+  },
+  {
+   "id": "operaMate",
+   "count": 1074
+  },
+  {
+   "id": "mateIn4",
+   "count": 1061
+  },
+  {
+   "id": "pillsburysMate",
+   "count": 1018
+  },
+  {
+   "id": "capturingDefender",
+   "count": 1004
+  },
+  {
+   "id": "attackingF2F7",
+   "count": 959
+  },
+  {
+   "id": "doubleCheck",
+   "count": 940
+  },
+  {
+   "id": "queenRookEndgame",
+   "count": 870
+  },
+  {
+   "id": "interference",
+   "count": 576
+  },
+  {
+   "id": "xRayAttack",
+   "count": 553
+  },
+  {
+   "id": "smotheredMate",
+   "count": 479
+  },
+  {
+   "id": "epauletteMate",
+   "count": 430
+  },
+  {
+   "id": "mateIn5",
+   "count": 355
+  },
+  {
+   "id": "anastasiaMate",
+   "count": 263
+  },
+  {
+   "id": "arabianMate",
+   "count": 253
+  },
+  {
+   "id": "cornerMate",
+   "count": 247
+  },
+  {
+   "id": "enPassant",
+   "count": 236
+  },
+  {
+   "id": "collinearMove",
+   "count": 235
+  },
+  {
+   "id": "hookMate",
+   "count": 209
+  },
+  {
+   "id": "blindSwineMate",
+   "count": 174
+  },
+  {
+   "id": "swallowstailMate",
+   "count": 172
+  },
+  {
+   "id": "triangleMate",
+   "count": 168
+  },
+  {
+   "id": "morphysMate",
+   "count": 159
+  },
+  {
+   "id": "killBoxMate",
+   "count": 156
+  },
+  {
+   "id": "dovetailMate",
+   "count": 142
+  },
+  {
+   "id": "bodenMate",
+   "count": 133
+  },
+  {
+   "id": "doubleBishopMate",
+   "count": 131
+  },
+  {
+   "id": "superGM",
+   "count": 110
+  },
+  {
+   "id": "vukovicMate",
+   "count": 69
+  },
+  {
+   "id": "castling",
+   "count": 68
+  },
+  {
+   "id": "balestraMate",
+   "count": 41
+  },
+  {
+   "id": "underPromotion",
+   "count": 40
+  },
+  {
+   "id": "equality",
+   "count": 4
+  }
+ ]
+}

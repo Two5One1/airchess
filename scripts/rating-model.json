@@ -1,0 +1,34 @@
+{
+ "source": "Lichess open database, 2014-01, games with Lichess analysis (CC0)",
+ "built": "2026-11-27",
+ "features": [
+  "intercept",
+  "accuracy",
+  "accuracy squared / 100",
+  "average win-chance loss per move",
+  "share of moves losing over 20",
+  "share of moves losing 10 to 20",
+  "share of moves losing 5 to 10",
+  "log of moves played",
+  "log of base time in seconds"
+ ],
+ "coef": [
+  1984.9273784038035,
+  -4.7587234184182785,
+  3.940448142775822,
+  -14.352682837688977,
+  -141.99531391810058,
+  -69.73339837197202,
+  -49.93825389958566,
+  46.27948466163669,
+  -51.8579640228638
+ ],
+ "trainSize": 45047,
+ "testSize": 11262,
+ "mae": 168.06868359139804,
+ "rmse": 212.2910819673262,
+ "r2": 0.12565185709417026,
+ "baselineMae": 178.06569712818012,
+ "medianError": 140.93593252097799,
+ "p80Error": 264.12135699800706
+}

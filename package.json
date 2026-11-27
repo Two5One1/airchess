@@ -1,0 +1,56 @@
+{
+	"name": "airchess",
+	"version": "0.0.1",
+	"private": true,
+	"license": "GPL-3.0-or-later",
+	"repository": "github:Two5One1/airchess",
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"assets": "node scripts/copy-assets.mjs",
+		"predev": "node scripts/copy-assets.mjs",
+		"dev": "vite dev",
+		"prebuild": "node scripts/copy-assets.mjs",
+		"build": "vite build",
+		"preview": "vite preview",
+		"preview:cf": "wrangler dev --port 8787",
+		"deploy": "npm run build && wrangler deploy",
+		"pieces": "node scripts/build-pieces.mjs",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"lint": "prettier --check .",
+		"format": "prettier --write .",
+		"test:unit": "vitest",
+		"test": "npm run test:unit -- --run && npm run test:e2e",
+		"test:e2e": "playwright install && playwright test"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.65.1",
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.2.0",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"prettier": "^3.10.1",
+		"prettier-plugin-svelte": "^4.1.1",
+		"svelte": "^5.57.3",
+		"svelte-check": "^4.7.8",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.8",
+		"vitest": "^5.1.0",
+		"wrangler": "^4.169.0"
+	},
+	"dependencies": {
+		"@fontsource/rubik": "^5.3.0",
+		"chessground": "^9.2.1",
+		"chessops": "^0.15.1",
+		"dexie": "^4.4.7",
+		"stockfish": "^19.0.1"
+	},
+	"allowScripts": {
+		"esbuild@0.28.2": true,
+		"workerd@1.20261127.1": true
+	}
+}

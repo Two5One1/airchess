@@ -1,0 +1,155 @@
+@import '@fontsource/rubik/latin-400.css';
+@import '@fontsource/rubik/latin-500.css';
+@import '@fontsource/rubik/latin-600.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	min-height: 100dvh;
+	font-family: var(--font-ui);
+	font-size: var(--text-md);
+	line-height: 1.5;
+	color: var(--text);
+	background: var(--sky-horizon);
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	margin: 0;
+	line-height: 1.2;
+	font-weight: 600;
+}
+
+p {
+	margin: 0;
+}
+
+/* The paragraph under a page title keeps a readable line length, which also keeps it clear
+   of the sun and moon in the top right corner on wide screens. */
+h1 + p {
+	max-width: 62ch;
+}
+
+img,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+a {
+	color: var(--link);
+	text-underline-offset: 0.18em;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+.num {
+	font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.panel {
+	background: var(--surface-1);
+	border-radius: var(--radius-panel);
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	min-height: var(--tap);
+	padding: 0 var(--space-4);
+	border: 1px solid transparent;
+	border-radius: var(--radius-control);
+	font-weight: 500;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color 120ms ease,
+		border-color 120ms ease;
+}
+
+.btn-primary {
+	background: var(--action);
+	color: var(--action-text);
+}
+
+.btn-primary:hover {
+	background: var(--action-hover);
+}
+
+.btn-quiet {
+	background: var(--surface-2);
+	color: var(--text);
+	border-color: var(--control-border);
+}
+
+.btn-quiet:hover {
+	background: var(--surface-hover);
+}
+
+.btn:disabled {
+	cursor: not-allowed;
+	opacity: 0.55;
+}
+
+input[type='text'],
+input[type='search'],
+textarea,
+select {
+	min-height: var(--tap);
+	padding: var(--space-2) var(--space-3);
+	border: 1px solid var(--control-border);
+	border-radius: var(--radius-control);
+	background: var(--surface-1);
+	color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
