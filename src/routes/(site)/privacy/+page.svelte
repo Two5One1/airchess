@@ -7,18 +7,19 @@
 </svelte:head>
 
 <Prose title="Privacy">
-	<p>Last updated 27 November 2026, when game import arrived.</p>
+	<p>Last updated 28 November 2026, when sync between devices arrived.</p>
 	<p>
 		AirChess has no accounts, no cookies, no adverts and no analytics or tracking scripts. Nobody at
-		AirChess can see your games.
+		AirChess can see your games, including when sync is on.
 	</p>
 
 	<h2>What is stored, and where</h2>
 	<p>
 		Your games, reviews, settings and scores are stored in your browser on this device, using its
-		built-in storage (IndexedDB and local storage). They never leave your device unless you export a
-		backup yourself. Clearing your browser's site data, or using <a href="/settings">Settings</a>
-		to delete all data, removes them.
+		built-in storage (IndexedDB and local storage). They only leave your device if you export a
+		backup yourself, or if you turn on sync (below), which sends them encrypted. Clearing your
+		browser's site data, or using <a href="/settings">Settings</a> to delete all data, removes them from
+		this device.
 	</p>
 
 	<h2>Hosting</h2>
@@ -36,7 +37,8 @@
 	<h2>Puzzles</h2>
 	<p>
 		Puzzles are served by AirChess itself. Your puzzle rating and history are worked out and stored
-		on this device; nothing about them is sent anywhere.
+		on this device. Nothing about them is sent anywhere, unless you turn on sync, which sends them
+		encrypted.
 	</p>
 
 	<h2>Importing games</h2>
@@ -44,6 +46,31 @@
 		When you type a username to find games or build an Insights report, your browser asks Chess.com
 		or Lichess for that player's recent public games. Only the username you typed is sent. The
 		games, the report and the engine's results are then saved on this device.
+	</p>
+	<p>
+		If you add your usernames under Your chess accounts in Settings, your browser does the same each
+		time AirChess opens (at most once every ten minutes) and saves any new games. The newest ones
+		can then be reviewed by the engine on your device. Remove the usernames to stop this.
+	</p>
+
+	<h2>Sync between devices</h2>
+	<p>
+		Sync is off unless you turn it on in Settings. When it is on, your games, reviews, puzzle
+		history and progress are encrypted on your device with a key made from your sync code, then
+		stored by AirChess's sync service, which runs on Cloudflare. The key never leaves your devices,
+		so the stored data cannot be read by the sync service, by Cloudflare or by anyone at AirChess.
+	</p>
+	<p>
+		The service can see an id for your synced copy (made from the code, and not reversible into it),
+		how many records it holds, their sizes and when they changed. Like any web request, Cloudflare
+		also receives your IP address and browser details. Your Lichess sign-in, the analysis board's
+		current position and a game you are part-way through playing are never synced.
+	</p>
+	<p>
+		A synced copy stays until you delete it: in Settings, under Sync between devices, Delete the
+		synced copy removes all of it at once. Each synced copy can hold up to 50 MB. Anyone who has
+		your sync code can read your synced data, so keep the code private. Backup files never contain
+		the code.
 	</p>
 
 	<h2>Lichess</h2>

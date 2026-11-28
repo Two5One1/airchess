@@ -15,7 +15,12 @@
 		{ name: 'Play the computer, from beginner to full strength', href: '/play' },
 		{ name: 'Flight School lessons and Board Vision drills', href: '/learn' },
 		{ name: 'Insights across many of your games', href: '/insights' },
-		{ name: 'Day and Night themes, board and piece choices, and backups', href: '/settings' }
+		{
+			name: 'New games fetched from your Chess.com or Lichess account',
+			href: '/settings#accounts'
+		},
+		{ name: 'Sync between your phone and computer, encrypted', href: '/settings#sync' },
+		{ name: 'Day and Night themes, board and piece choices, sounds and backups', href: '/settings' }
 	];
 </script>
 

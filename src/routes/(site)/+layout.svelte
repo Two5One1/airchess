@@ -2,11 +2,13 @@
 	import SiteHeader from '#lib/layout/SiteHeader.svelte';
 	import SiteFooter from '#lib/layout/SiteFooter.svelte';
 	import PhoneBar from '#lib/layout/PhoneBar.svelte';
+	import BackgroundWork from '#lib/accounts/BackgroundWork.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 </script>
 
+<BackgroundWork />
 <SiteHeader />
 
 <main id="main" tabindex="-1">

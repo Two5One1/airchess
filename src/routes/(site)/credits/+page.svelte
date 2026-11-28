@@ -53,6 +53,12 @@
 			url: 'https://svelte.dev'
 		},
 		{
+			name: 'uqr',
+			what: 'Makes the QR code for sync codes, by UnJS',
+			licence: 'MIT',
+			url: 'https://github.com/unjs/uqr'
+		},
+		{
 			name: 'Dexie.js',
 			what: 'Stores your data in the browser',
 			licence: 'Apache 2.0',

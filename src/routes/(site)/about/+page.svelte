@@ -16,8 +16,9 @@
 	<h2>How it stays free</h2>
 	<p>
 		AirChess has no servers doing the chess work. The site is a set of files hosted by Cloudflare,
-		and your own computer or phone does the analysis. That keeps running costs close to nothing, so
-		there are no adverts, no premium tier and no daily limits.
+		and your own computer or phone does the analysis. The only server code is the optional sync
+		service, which stores encrypted data. That keeps running costs close to nothing, so there are no
+		adverts, no premium tier and no daily limits.
 	</p>
 	<h2>What is here</h2>
 	<p>

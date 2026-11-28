@@ -5,6 +5,9 @@
 	import { deleteGame, listGames, restoreGame, type GameSummary } from '#lib/games.js';
 	import { db } from '#lib/db.js';
 	import { GameTree } from '#lib/chess/tree.js';
+	import { autosync } from '#lib/accounts/autosync.svelte.js';
+	import AccountStatus from '#lib/accounts/AccountStatus.svelte';
+	import { sync } from '#lib/sync/sync.svelte.js';
 
 	let games = $state<GameSummary[] | null>(null);
 	let failed = $state(false);
@@ -22,6 +25,17 @@
 		}
 	}
 	onMount(refresh);
+
+	// New games fetched from linked accounts, finished background reviews and records from other
+	// devices all show up without a reload.
+	let seenChanges = 0;
+	$effect(() => {
+		const n = autosync.changes + sync.changes;
+		if (n !== seenChanges) {
+			seenChanges = n;
+			refresh();
+		}
+	});
 
 	const shown = $derived.by(() => {
 		const q = query.trim().toLowerCase();
@@ -76,6 +90,14 @@
 		<a class="btn btn-primary" href="/review">Review a new game</a>
 	</div>
 	<p class="muted">Every game you import, play or review, saved on this device.</p>
+	{#if autosync.anyLinked}
+		<AccountStatus />
+	{:else}
+		<p class="link-hint">
+			New games can appear here by themselves. Add your Chess.com or Lichess username in
+			<a href="/settings#accounts">Settings</a>.
+		</p>
+	{/if}
 
 	<section class="panel">
 		<div class="filters" role="search">
@@ -170,6 +192,10 @@
 
 	.muted {
 		color: var(--text-muted);
+	}
+
+	.link-hint {
+		font-size: var(--text-sm);
 	}
 
 	section {

@@ -4,6 +4,7 @@
 	import { fetchChessComGames, fetchLichessGames, ImportError, type RemoteGame } from './remote.js';
 	import { savePgnGame, saveRemoteGame } from '#lib/games.js';
 	import { GameTree, TreeError } from '#lib/chess/tree.js';
+	import { autosync } from '#lib/accounts/autosync.svelte.js';
 
 	type Tab = 'chesscom' | 'lichess' | 'pgn' | 'file';
 	const TABS: { id: Tab; name: string }[] = [
@@ -50,6 +51,12 @@
 		} finally {
 			busy = false;
 		}
+	}
+
+	async function linkThis() {
+		if (tab !== 'chesscom' && tab !== 'lichess') return;
+		await autosync.link(tab, username);
+		autosync.check(true);
 	}
 
 	async function reviewRemote(g: RemoteGame) {
@@ -205,6 +212,21 @@
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 		</div>
 
+		{#if remote && (tab === 'chesscom' || tab === 'lichess')}
+			<div class="link-offer" aria-live="polite">
+				{#if (autosync.linked[tab] ?? '').toLowerCase() === username.trim().toLowerCase()}
+					<p class="hint">New games for {username.trim()} arrive in My games by themselves.</p>
+				{:else}
+					<p class="hint">
+						Is this your account? AirChess can fetch its new games every time you open the site.
+					</p>
+					<button class="btn btn-quiet" type="button" onclick={linkThis}>
+						Yes, fetch my new games
+					</button>
+				{/if}
+			</div>
+		{/if}
+
 		{#if remote}
 			<ul class="games" aria-label="Recent games">
 				{#each remote as g (g.sourceId)}
@@ -325,6 +347,14 @@
 		border-radius: var(--radius-control);
 		background: var(--surface-2);
 		box-shadow: inset 3px 0 0 var(--label-blunder);
+	}
+
+	.link-offer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2) var(--space-3);
+		margin-top: var(--space-2);
 	}
 
 	.games {

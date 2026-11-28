@@ -6,6 +6,17 @@ import { db } from './db';
  */
 export const BACKUP_FORMAT = 1;
 const LOCAL_PREFIX = 'airchess:';
+/**
+ * Settings that belong to this device only. The sync code above all: a backup file shared
+ * with someone must not let them read the synced copy.
+ */
+const DEVICE_ONLY = new Set([
+	'airchess:sync',
+	'airchess:sync-state',
+	'airchess:review-queue',
+	'airchess:accounts-checked'
+]);
+const backedUp = (k: string) => k.startsWith(LOCAL_PREFIX) && !DEVICE_ONLY.has(k);
 
 export type BackupFile = {
 	app: 'AirChess';
@@ -25,7 +36,7 @@ export async function makeBackup(): Promise<BackupFile> {
 	const local: Record<string, string> = {};
 	for (let i = 0; i < localStorage.length; i++) {
 		const k = localStorage.key(i);
-		if (k?.startsWith(LOCAL_PREFIX)) local[k] = localStorage.getItem(k) ?? '';
+		if (k && backedUp(k)) local[k] = localStorage.getItem(k) ?? '';
 	}
 	return {
 		app: 'AirChess',
@@ -102,7 +113,7 @@ export async function importBackup(backup: BackupFile): Promise<ImportResult> {
 	});
 
 	for (const [k, v] of Object.entries(backup.local ?? {})) {
-		if (k.startsWith(LOCAL_PREFIX) && typeof v === 'string') localStorage.setItem(k, v);
+		if (backedUp(k) && typeof v === 'string') localStorage.setItem(k, v);
 	}
 	return result;
 }

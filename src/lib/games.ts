@@ -3,11 +3,20 @@ import { db, requestPersistence, stamp, type GameRecord, type GameSource } from 
 import type { RemoteGame } from './import/remote.js';
 import type { ReviewRecord } from './review/types.js';
 
-/** Saves a game fetched from Chess.com or Lichess. The same game is never stored twice. */
-export async function saveRemoteGame(g: RemoteGame): Promise<string> {
-	const existing = await db.games.where('sourceId').equals(g.sourceId).first();
-	if (existing) return existing.id;
-	const rec = stamp<Omit<GameRecord, 'id' | 'createdAt' | 'updatedAt'>>({
+/**
+ * A game from Chess.com or Lichess gets an id made from its id there, so two devices that fetch
+ * the same game separately still end up with one record once they sync.
+ */
+export function remoteGameId(g: Pick<RemoteGame, 'source' | 'sourceId'>): string {
+	return `${g.source}-${g.sourceId.replace(/[^A-Za-z0-9-]/g, '')}`;
+}
+
+function remoteRecord(g: RemoteGame): GameRecord {
+	const now = Date.now();
+	return {
+		id: remoteGameId(g),
+		createdAt: now,
+		updatedAt: now,
 		source: g.source,
 		sourceId: g.sourceId,
 		url: g.url,
@@ -20,10 +29,38 @@ export async function saveRemoteGame(g: RemoteGame): Promise<string> {
 		playedAt: g.playedAt,
 		timeClass: g.timeClass,
 		owner: g.owner
-	});
+	};
+}
+
+/** Saves a game fetched from Chess.com or Lichess. The same game is never stored twice. */
+export async function saveRemoteGame(g: RemoteGame): Promise<string> {
+	const existing = await db.games.where('sourceId').equals(g.sourceId).first();
+	if (existing) return existing.id;
+	const rec = remoteRecord(g);
 	await db.games.put(rec);
 	requestPersistence().catch(() => {});
 	return rec.id;
+}
+
+/** Saves the games that are not stored yet and returns the ids of the ones it added. */
+export async function saveRemoteGames(list: RemoteGame[]): Promise<string[]> {
+	if (!list.length) return [];
+	const known = await db.games
+		.where('sourceId')
+		.anyOf(list.map((g) => g.sourceId))
+		.toArray();
+	const seen = new Set(known.map((g) => g.sourceId));
+	const fresh: GameRecord[] = [];
+	for (const g of list) {
+		if (seen.has(g.sourceId)) continue;
+		seen.add(g.sourceId);
+		fresh.push(remoteRecord(g));
+	}
+	if (fresh.length) {
+		await db.games.bulkPut(fresh);
+		requestPersistence().catch(() => {});
+	}
+	return fresh.map((r) => r.id);
 }
 
 function headerDate(headers: Map<string, string>): number | undefined {
@@ -61,7 +98,17 @@ export type GameSummary = GameRecord & {
 export async function listGames(): Promise<GameSummary[]> {
 	const [games, reviews] = await Promise.all([db.games.toArray(), db.reviews.toArray()]);
 	const byId = new Map(reviews.map((r) => [r.id, r]));
+	// Games imported on two devices before sync was turned on can exist twice under different
+	// ids. Show one: the reviewed copy, or else the newer one.
+	const best = new Map<string, GameRecord>();
+	for (const g of games) {
+		if (!g.sourceId) continue;
+		const other = best.get(g.sourceId);
+		const score = (x: GameRecord) => (byId.has(x.id) ? 1 : 0) * 1e15 + x.updatedAt;
+		if (!other || score(g) > score(other)) best.set(g.sourceId, g);
+	}
 	return games
+		.filter((g) => !g.sourceId || best.get(g.sourceId) === g)
 		.map((g): GameSummary => {
 			const r = byId.get(g.id);
 			return r

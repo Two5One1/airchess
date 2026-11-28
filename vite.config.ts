@@ -34,6 +34,10 @@ export default defineConfig({
 			}
 		})
 	],
+	// In development the sync service runs in Wrangler (npm run preview:cf, port 8787).
+	server: {
+		proxy: { '/api': 'http://127.0.0.1:8787' }
+	},
 	test: {
 		expect: { requireAssertions: true },
 		projects: [

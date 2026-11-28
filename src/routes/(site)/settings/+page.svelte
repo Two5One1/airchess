@@ -10,6 +10,8 @@
 		type BoardColours
 	} from '#lib/prefs.svelte.js';
 	import { playSound } from '#lib/sound/sound.js';
+	import AccountsPanel from '#lib/accounts/AccountsPanel.svelte';
+	import SyncPanel from '#lib/sync/SyncPanel.svelte';
 	import { db, requestPersistence } from '#lib/db.js';
 	import {
 		BackupError,
@@ -335,6 +337,9 @@
 		</p>
 	</section>
 
+	<AccountsPanel />
+	<SyncPanel />
+
 	<section class="panel" aria-labelledby="data">
 		<h2 id="data">Your data</h2>
 		<p>
@@ -409,6 +414,10 @@
 	<p>
 		This removes all your AirChess games, reviews, settings and scores from this browser. It cannot
 		be undone. Export a backup first if you might want them back.
+	</p>
+	<p>
+		If sync is on, it is turned off on this device. The synced copy is not deleted, so your other
+		devices keep their data.
 	</p>
 	{#if deleteError}
 		<p class="error" role="alert">Something went wrong and nothing was deleted. Try again.</p>
