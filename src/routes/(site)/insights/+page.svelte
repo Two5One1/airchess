@@ -14,6 +14,7 @@
 	import { saveRemoteGame } from '#lib/games.js';
 	import { db } from '#lib/db.js';
 	import { engine } from '#lib/engine/engine.svelte.js';
+	import { playSound } from '#lib/sound/sound.js';
 
 	type Source = 'chesscom' | 'lichess';
 	type Saved = {
@@ -141,14 +142,22 @@
 		const key = scanKey(report.source, report.user);
 		try {
 			await engine.start();
+			let complete = true;
 			for (const g of [...allGames].sort((a, b) => b.game.playedAt - a.game.playedAt)) {
-				if (signal.aborted) break;
+				if (signal.aborted) {
+					complete = false;
+					break;
+				}
 				if (scans.has(g.game.sourceId)) continue;
 				const result = await scanGame(g, signal);
-				if (!result) break;
+				if (!result) {
+					complete = false;
+					break;
+				}
 				scans = new Map(scans).set(g.game.sourceId, result);
 				await db.kv.put({ key, value: Object.fromEntries(scans), updatedAt: Date.now() });
 			}
+			if (complete) playSound('done');
 		} catch {
 			scanError =
 				engine.error ?? 'The engine stopped. Your progress is saved; press Continue to carry on.';

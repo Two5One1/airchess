@@ -4,6 +4,7 @@
 	import { pickPuzzle, type Puzzle } from '#lib/puzzles/data.js';
 	import { db } from '#lib/db.js';
 	import { sky } from '#lib/sky/moments.svelte.js';
+	import { playSound } from '#lib/sound/sound.js';
 
 	/**
 	 * Updraft: solve as many puzzles as possible before the clock runs out (plan section 6.7).
@@ -61,9 +62,11 @@
 		timeLeft = minutes * 60;
 		await nextPuzzle();
 		phase = 'running';
+		playSound('start');
 		clearInterval(timer);
 		timer = setInterval(() => {
 			timeLeft--;
+			if (timeLeft === 10) playSound('lowTime');
 			if (timeLeft <= 0) end();
 		}, 1000);
 	}
@@ -93,6 +96,7 @@
 	async function end() {
 		clearInterval(timer);
 		phase = 'over';
+		playSound(solved > (best[minutes] ?? 0) ? 'win' : 'done');
 		if (solved > (best[minutes] ?? 0)) {
 			best[minutes] = solved;
 			newBest = true;

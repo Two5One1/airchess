@@ -25,6 +25,7 @@
 	import { resultText } from '#lib/games.js';
 	import { prefs } from '#lib/prefs.svelte.js';
 	import { sky } from '#lib/sky/moments.svelte.js';
+	import { playSound } from '#lib/sound/sound.js';
 	import { engine } from '#lib/engine/engine.svelte.js';
 
 	let game = $state<GameRecord | null>(null);
@@ -150,7 +151,10 @@
 			signal
 		)
 			.then((final) => {
-				if (final && wasEmpty) sky.play('part');
+				if (final && wasEmpty) {
+					sky.play('part');
+					playSound('done');
+				}
 			})
 			.catch((e) => {
 				if (signal.aborted) return;
@@ -176,9 +180,13 @@
 		untrack(() => {
 			if (p === lastPlayed || !m) return;
 			lastPlayed = p;
-			if (m.label === 'brilliant') sky.play('brilliant');
-			else if (m.label === 'great') sky.play('great');
-			else if (m.label === 'blunder') sky.play('blunder');
+			if (m.label === 'brilliant') {
+				sky.play('brilliant');
+				playSound('brilliant');
+			} else if (m.label === 'great') {
+				sky.play('great');
+				playSound('star');
+			} else if (m.label === 'blunder') sky.play('blunder');
 		});
 	});
 

@@ -7,6 +7,7 @@
 	import { sunsDests } from '#lib/learn/rules.js';
 	import { SUN_SVG } from '#lib/learn/progress.js';
 	import { db } from '#lib/db.js';
+	import { playSound } from '#lib/sound/sound.js';
 
 	type Drill = 'find' | 'name' | 'knight';
 	const DRILLS: { id: Drill; name: string; how: string }[] = [
@@ -90,6 +91,7 @@
 		clearInterval(timer);
 		running = false;
 		finished = true;
+		playSound(score > (best[bestKey] ?? 0) ? 'win' : 'done');
 		if (score > (best[bestKey] ?? 0)) {
 			best[bestKey] = score;
 			await db.kv.put({ key: bestKey, value: score, updatedAt: Date.now() });
@@ -100,6 +102,7 @@
 		if (!running || drill !== 'find') return;
 		const ok = key === target;
 		if (ok) score++;
+		playSound(ok ? 'star' : 'wrong');
 		flash = { square: key, ok };
 		nextTarget();
 	}
@@ -108,6 +111,7 @@
 		if (!running) return;
 		const ok = choice === target;
 		if (ok) score++;
+		playSound(ok ? 'star' : 'wrong');
 		flash = { square: target, ok };
 		nextTarget();
 	}
@@ -118,6 +122,7 @@
 		movesUsed++;
 		if (dest === target) {
 			if (movesUsed === fewest) score++;
+			if (movesUsed === fewest && round < ROUNDS) playSound('solved');
 			flash = { square: dest, ok: movesUsed === fewest };
 			if (round >= ROUNDS) stop();
 			else {

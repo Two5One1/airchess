@@ -8,6 +8,7 @@
 	import Board, { type Promotion } from '#lib/board/Board.svelte';
 	import { playLine, positionFromFen } from '#lib/chess/material.js';
 	import { toEngineUci } from '#lib/review/build.js';
+	import { playSound } from '#lib/sound/sound.js';
 	import type { Puzzle } from './data.js';
 
 	/**
@@ -92,6 +93,7 @@
 			apply(mates ? uci : expected);
 			if (step >= puzzle.moves.length || mates) {
 				status = 'solved';
+				if (!failed) playSound('solved');
 				onDone(!failed);
 				return;
 			}
@@ -107,6 +109,7 @@
 				fen = makeFen(after.toSetup());
 				lastUci = uci;
 			}
+			playSound('wrong');
 			if (!failed) {
 				failed = true;
 				onDone(false);

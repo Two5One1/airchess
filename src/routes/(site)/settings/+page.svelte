@@ -6,8 +6,10 @@
 		BOARD_COLOURS,
 		PIECE_SETS,
 		REVIEW_DEPTH_OPTIONS,
+		SOUND_SETS,
 		type BoardColours
 	} from '#lib/prefs.svelte.js';
+	import { playSound } from '#lib/sound/sound.js';
 	import { db, requestPersistence } from '#lib/db.js';
 	import {
 		BackupError,
@@ -34,6 +36,25 @@
 		{ id: 'calm', name: 'Calm', hint: 'Drifting clouds only' },
 		{ id: 'off', name: 'Off', hint: 'A still sky' }
 	];
+
+	/** A soft tick when a switch or choice changes. */
+	const tick = () => playSound('switch');
+
+	let sampleTimers: ReturnType<typeof setTimeout>[] = [];
+	function sample() {
+		sampleTimers.forEach(clearTimeout);
+		playSound('move');
+		sampleTimers = [
+			setTimeout(() => playSound('capture'), 450),
+			setTimeout(() => {
+				playSound('move');
+				playSound('check');
+			}, 900),
+			setTimeout(() => playSound('solved'), 1500)
+		];
+	}
+
+	const volumePct = $derived(Math.round(prefs.volume * 100));
 
 	type Usage = { bytes: number | null; games: number; persisted: boolean | null };
 	let usage = $state<Usage | null>(null);
@@ -138,7 +159,10 @@
 						type="radio"
 						name="theme"
 						checked={appearance.themePref === t.id}
-						onchange={() => appearance.setTheme(t.id)}
+						onchange={() => {
+							appearance.setTheme(t.id);
+							tick();
+						}}
 					/>
 					<span><strong>{t.name}</strong><span class="hint">{t.hint}</span></span>
 				</label>
@@ -153,7 +177,10 @@
 						type="radio"
 						name="sky"
 						checked={appearance.skyPref === s.id}
-						onchange={() => appearance.setSky(s.id)}
+						onchange={() => {
+							appearance.setSky(s.id);
+							tick();
+						}}
 					/>
 					<span><strong>{s.name}</strong><span class="hint">{s.hint}</span></span>
 				</label>
@@ -172,7 +199,10 @@
 							type="radio"
 							name="board"
 							checked={prefs.board === b.id}
-							onchange={() => (prefs.board = b.id as BoardColours)}
+							onchange={() => {
+								prefs.board = b.id as BoardColours;
+								tick();
+							}}
 						/>
 						<span class="swatch" data-board={b.id} aria-hidden="true"><i></i><i></i></span>
 						<strong>{b.name}</strong>
@@ -188,7 +218,10 @@
 							type="radio"
 							name="pieces"
 							checked={prefs.pieces === p.id}
-							onchange={() => (prefs.pieces = p.id)}
+							onchange={() => {
+								prefs.pieces = p.id;
+								tick();
+							}}
 						/>
 						<strong>{p.name}</strong>
 					</label>
@@ -199,7 +232,10 @@
 				<input
 					type="checkbox"
 					checked={prefs.coordinates}
-					onchange={(e) => (prefs.coordinates = e.currentTarget.checked)}
+					onchange={(e) => {
+						prefs.coordinates = e.currentTarget.checked;
+						tick();
+					}}
 				/>
 				<strong>Show coordinates on the board</strong>
 			</label>
@@ -214,6 +250,66 @@
 		</div>
 	</section>
 
+	<section class="panel" aria-labelledby="sound-title">
+		<h2 id="sound-title">Sound</h2>
+		<label class="option check">
+			<input
+				type="checkbox"
+				checked={prefs.sound}
+				onchange={(e) => {
+					prefs.sound = e.currentTarget.checked;
+					tick();
+				}}
+			/>
+			<span>
+				<strong>Play sounds</strong><span class="hint">
+					Moves, captures, checks, puzzle and game results, lesson stars and the Day/Night switch
+				</span>
+			</span>
+		</label>
+
+		<div class="volume">
+			<label for="volume"><strong>Volume</strong></label>
+			<input
+				id="volume"
+				type="range"
+				min="0"
+				max="100"
+				step="5"
+				value={volumePct}
+				disabled={!prefs.sound}
+				aria-valuetext="{volumePct} percent"
+				oninput={(e) => (prefs.volume = Number(e.currentTarget.value) / 100)}
+				onchange={() => playSound('move')}
+			/>
+			<span class="num">{volumePct}%</span>
+		</div>
+
+		<fieldset disabled={!prefs.sound}>
+			<legend>Sound set</legend>
+			{#each SOUND_SETS as s (s.id)}
+				<label class="option">
+					<input
+						type="radio"
+						name="sound-set"
+						checked={prefs.soundSet === s.id}
+						onchange={() => {
+							prefs.soundSet = s.id;
+							sample();
+						}}
+					/>
+					<span><strong>{s.name}</strong><span class="hint">{s.hint}</span></span>
+				</label>
+			{/each}
+		</fieldset>
+
+		<div class="actions">
+			<button class="btn btn-quiet" type="button" onclick={sample} disabled={!prefs.sound}>
+				Play a sample
+			</button>
+		</div>
+	</section>
+
 	<section class="panel" aria-labelledby="engine-title">
 		<h2 id="engine-title">Game review</h2>
 		<fieldset>
@@ -224,7 +320,10 @@
 						type="radio"
 						name="review-depth"
 						checked={prefs.reviewDepth === o.id}
-						onchange={() => (prefs.reviewDepth = o.id)}
+						onchange={() => {
+							prefs.reviewDepth = o.id;
+							tick();
+						}}
 					/>
 					<span><strong>{o.name}</strong><span class="hint">{o.hint}</span></span>
 				</label>
@@ -420,6 +519,30 @@
 
 	.swatch i:last-child {
 		background: var(--board-dark);
+	}
+
+	.volume {
+		display: grid;
+		grid-template-columns: auto minmax(0, 18rem) 3.5em;
+		align-items: center;
+		gap: var(--space-3);
+		min-height: var(--tap);
+		padding: 0 var(--space-2);
+	}
+
+	.volume label strong {
+		font-weight: 500;
+	}
+
+	.volume input {
+		width: 100%;
+		margin: 0;
+		accent-color: var(--action);
+	}
+
+	.volume input:disabled,
+	fieldset:disabled {
+		opacity: 0.55;
 	}
 
 	.board-section {

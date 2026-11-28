@@ -9,6 +9,7 @@
 	import { saveTaskDone, SUN_SVG } from '#lib/learn/progress.js';
 	import { positionFromFen } from '#lib/chess/material.js';
 	import { sky } from '#lib/sky/moments.svelte.js';
+	import { playSound } from '#lib/sound/sound.js';
 
 	const lesson = $derived(LESSONS.find((l) => l.id === page.params.lesson) ?? null);
 	const nextLesson = $derived(lesson ? (LESSONS[LESSONS.indexOf(lesson) + 1] ?? null) : null);
@@ -86,8 +87,10 @@
 		phase = 'right';
 		message = text;
 		sky.play('great');
+		const lastTask = lesson !== null && index + 1 >= lesson.tasks.length;
+		playSound(lastTask ? 'win' : 'solved');
 		if (lesson) await saveTaskDone(lesson.id, index + 1);
-		if (lesson && index + 1 >= lesson.tasks.length) sky.play('clear');
+		if (lastTask) sky.play('clear');
 	}
 
 	function onMove(orig: Key, dest: Key, promotion?: Promotion) {
@@ -96,14 +99,15 @@
 			const t = task as SunsTask;
 			placement = sunsMove(current, orig, dest);
 			moves++;
-			if (t.suns.includes(dest) && !collected.includes(dest)) collected = [...collected, dest];
+			const gotSun = t.suns.includes(dest) && !collected.includes(dest);
+			if (gotSun) collected = [...collected, dest];
 			if (sunsDone(placement, new Set(collected), t.suns)) {
 				succeed(
 					t.suns.length
 						? `All suns collected in ${moves} ${moves === 1 ? 'move' : 'moves'}.`
 						: `Done in ${moves} ${moves === 1 ? 'move' : 'moves'}.`
 				);
-			}
+			} else if (gotSun) playSound('star');
 			return;
 		}
 		const t = task as FindTask;
@@ -113,6 +117,7 @@
 			succeed(t.done ? `Correct. ${t.done}` : 'Correct.');
 		} else {
 			phase = 'wrong';
+			playSound('wrong');
 			message = t.wrong?.[uci] ?? 'Not quite. Try again.';
 			shownFen = fenAfter(t.fen, uci);
 			setTimeout(() => {

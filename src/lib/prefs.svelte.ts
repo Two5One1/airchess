@@ -36,17 +36,35 @@ export const REVIEW_DEPTH_OPTIONS: { id: ReviewDepth; name: string; hint: string
 	{ id: 'deep', name: 'Deep', hint: 'Most accurate, takes several times longer. Engine depth 20.' }
 ];
 
+export type SoundSetId = 'airchess' | 'classic';
+
+export const SOUND_SETS: { id: SoundSetId; name: string; hint: string }[] = [
+	{
+		id: 'airchess',
+		name: 'AirChess',
+		hint: 'Soft taps, a light breeze for captures, gentle chimes'
+	},
+	{ id: 'classic', name: 'Classic', hint: 'Wooden-board clicks and plain notification tones' }
+];
+
 type Stored = {
 	board: BoardColours;
 	pieces: string;
 	coordinates: boolean;
 	reviewDepth: ReviewDepth;
+	sound: boolean;
+	/** 0 to 1. */
+	volume: number;
+	soundSet: SoundSetId;
 };
 const DEFAULTS: Stored = {
 	board: 'sky',
 	pieces: 'airchess',
 	coordinates: true,
-	reviewDepth: 'standard'
+	reviewDepth: 'standard',
+	sound: true,
+	volume: 0.7,
+	soundSet: 'airchess'
 };
 
 function read(): Stored {
@@ -59,7 +77,11 @@ function read(): Stored {
 			coordinates: typeof v.coordinates === 'boolean' ? v.coordinates : DEFAULTS.coordinates,
 			reviewDepth: REVIEW_DEPTH_OPTIONS.some((o) => o.id === v.reviewDepth)
 				? v.reviewDepth
-				: DEFAULTS.reviewDepth
+				: DEFAULTS.reviewDepth,
+			sound: typeof v.sound === 'boolean' ? v.sound : DEFAULTS.sound,
+			volume:
+				typeof v.volume === 'number' && v.volume >= 0 && v.volume <= 1 ? v.volume : DEFAULTS.volume,
+			soundSet: SOUND_SETS.some((s) => s.id === v.soundSet) ? v.soundSet : DEFAULTS.soundSet
 		};
 	} catch {
 		return DEFAULTS;
@@ -98,6 +120,30 @@ class Prefs {
 	}
 	set reviewDepth(v: ReviewDepth) {
 		this.#s.reviewDepth = v;
+		this.#save();
+	}
+
+	get sound() {
+		return this.#s.sound;
+	}
+	set sound(v: boolean) {
+		this.#s.sound = v;
+		this.#save();
+	}
+
+	get volume() {
+		return this.#s.volume;
+	}
+	set volume(v: number) {
+		this.#s.volume = Math.min(1, Math.max(0, v));
+		this.#save();
+	}
+
+	get soundSet() {
+		return this.#s.soundSet;
+	}
+	set soundSet(v: SoundSetId) {
+		this.#s.soundSet = v;
 		this.#save();
 	}
 

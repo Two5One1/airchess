@@ -9,6 +9,8 @@
 	import type { Color, Dests, Key, Piece } from 'chessground/types';
 	import type { DrawShape } from 'chessground/draw';
 	import { prefs } from '#lib/prefs.svelte.js';
+	import { moveSoundFor } from '#lib/sound/moves.js';
+	import { playSound } from '#lib/sound/sound.js';
 	import './board.css';
 
 	/**
@@ -29,6 +31,7 @@
 		spare = null,
 		label = 'Chess board',
 		coordinates,
+		sounds = true,
 		onMove,
 		onSetupChange,
 		onSquare
@@ -48,6 +51,8 @@
 		label?: string;
 		/** Overrides the coordinates setting (drills hide them). */
 		coordinates?: boolean;
+		/** Move sounds when the position changes by one move. */
+		sounds?: boolean;
 		onMove?: (orig: Key, dest: Key, promotion?: Promotion) => void;
 		onSetupChange?: (placement: string) => void;
 		/** Any square clicked or tapped, for drills that ask the player to find a square. */
@@ -141,10 +146,22 @@
 
 	onDestroy(() => api?.destroy());
 
+	// Every board on the site sounds its moves: the player's, the computer's, and stepping
+	// through a game. The sound comes from comparing the position before and after.
+	let heardFen: string | undefined;
+
 	$effect(() => {
 		const c = config();
 		api?.set(c);
 		api?.setAutoShapes(shapes);
+		if (!setup && sounds && heardFen && fen !== heardFen) {
+			const s = moveSoundFor(heardFen, fen);
+			if (s) {
+				playSound(s);
+				if (check) playSound('check');
+			}
+		}
+		heardFen = fen;
 	});
 
 	const PROMOTIONS: { p: Promotion; role: string; name: string }[] = [

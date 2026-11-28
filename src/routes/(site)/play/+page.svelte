@@ -17,6 +17,7 @@
 	import { savePgnGame } from '#lib/games.js';
 	import { db } from '#lib/db.js';
 	import { sky } from '#lib/sky/moments.svelte.js';
+	import { playSound } from '#lib/sound/sound.js';
 
 	type Colour = 'white' | 'black';
 	type TimeControl = { id: string; name: string; base: number; inc: number };
@@ -60,6 +61,8 @@
 	let error = $state<string | null>(null);
 	let tick: ReturnType<typeof setInterval> | undefined;
 	let lastTick = 0;
+	/** The low-time warning sounds once per game, when your clock drops below ten seconds. */
+	let lowTimeWarned = false;
 	let gameToken = 0;
 
 	const bot = $derived<Bot | null>(
@@ -142,6 +145,8 @@
 		hintShape = [];
 		confirmResign = false;
 		phase = 'playing';
+		if (!pgn) playSound('start');
+		lowTimeWarned = false;
 		const t = TIMES.find((x) => x.id === s.timeId)!;
 		clocks = { white: t.base * 1000, black: t.base * 1000 };
 		engine.newGame();
@@ -168,6 +173,16 @@
 		if (phase !== 'playing' || !pos) return;
 		const side = pos.turn;
 		clocks[side] = Math.max(0, clocks[side] - dt);
+		if (
+			!lowTimeWarned &&
+			side === settings?.colour &&
+			time.base >= 60 &&
+			clocks[side] > 0 &&
+			clocks[side] < 10_000
+		) {
+			lowTimeWarned = true;
+			playSound('lowTime');
+		}
 		if (clocks[side] === 0) {
 			finish({ result: side === 'white' ? '0-1' : '1-0', reason: 'time' });
 		}
@@ -197,6 +212,7 @@
 			((e.result === '1-0' && settings.colour === 'white') ||
 				(e.result === '0-1' && settings.colour === 'black'));
 		if (won) sky.play('clear');
+		playSound(won ? 'win' : e.result === '1/2-1/2' ? 'draw' : 'lose');
 	}
 
 	function addMove(uci: string): boolean {
@@ -421,9 +437,12 @@
 			<fieldset>
 				<legend>Help</legend>
 				<label class="opt">
-					<input type="checkbox" bind:checked={takebacks} /> Allow takebacks
+					<input type="checkbox" bind:checked={takebacks} onchange={() => playSound('switch')} /> Allow
+					takebacks
 				</label>
-				<label class="opt"><input type="checkbox" bind:checked={hints} /> Allow hints</label>
+				<label class="opt">
+					<input type="checkbox" bind:checked={hints} onchange={() => playSound('switch')} /> Allow hints
+				</label>
 			</fieldset>
 			<button class="btn btn-primary start" type="button" onclick={start}>Start the game</button>
 		</section>

@@ -12,6 +12,7 @@
 	import { LABELS } from './labels.js';
 	import type { ReviewRecord } from './types.js';
 	import { sky } from '#lib/sky/moments.svelte.js';
+	import { playSound } from '#lib/sound/sound.js';
 
 	/**
 	 * Replay the key mistakes of one side and try to find a better move (plan section 6.2).
@@ -84,12 +85,14 @@
 		else {
 			phase = 'wrong';
 			message = 'Not quite. There is a stronger move here.';
+			playSound('wrong');
 		}
 	}
 
 	function succeed(text: string) {
 		phase = 'found';
 		message = text;
+		playSound('solved');
 		if (hint === 0) {
 			found++;
 			sky.play('great');

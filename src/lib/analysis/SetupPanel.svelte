@@ -5,6 +5,7 @@
 <script lang="ts">
 	import type { Piece } from 'chessground/types';
 	import { prefs } from '#lib/prefs.svelte.js';
+	import { playSound } from '#lib/sound/sound.js';
 	import { GameTree, TreeError } from '#lib/chess/tree.js';
 
 	let {
@@ -136,10 +137,18 @@
 
 	<fieldset>
 		<legend>Castling still allowed</legend>
-		<label class="opt"><input type="checkbox" bind:checked={castling.K} /> White kingside</label>
-		<label class="opt"><input type="checkbox" bind:checked={castling.Q} /> White queenside</label>
-		<label class="opt"><input type="checkbox" bind:checked={castling.k} /> Black kingside</label>
-		<label class="opt"><input type="checkbox" bind:checked={castling.q} /> Black queenside</label>
+		<label class="opt">
+			<input type="checkbox" bind:checked={castling.K} onchange={() => playSound('switch')} /> White kingside
+		</label>
+		<label class="opt">
+			<input type="checkbox" bind:checked={castling.Q} onchange={() => playSound('switch')} /> White queenside
+		</label>
+		<label class="opt">
+			<input type="checkbox" bind:checked={castling.k} onchange={() => playSound('switch')} /> Black kingside
+		</label>
+		<label class="opt">
+			<input type="checkbox" bind:checked={castling.q} onchange={() => playSound('switch')} /> Black queenside
+		</label>
 	</fieldset>
 
 	<div class="quick">

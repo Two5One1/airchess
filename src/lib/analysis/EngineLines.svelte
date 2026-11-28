@@ -2,6 +2,7 @@
 	import { engine, type SearchUpdate } from '#lib/engine/engine.svelte.js';
 	import { formatScore } from '#lib/engine/uci.js';
 	import { pvToSan } from '#lib/chess/pv.js';
+	import { playSound } from '#lib/sound/sound.js';
 
 	let {
 		fen,
@@ -28,7 +29,13 @@
 <section class="engine" aria-label="Engine">
 	<div class="head">
 		<label class="toggle">
-			<input type="checkbox" role="switch" aria-label="Engine" bind:checked={on} />
+			<input
+				type="checkbox"
+				role="switch"
+				aria-label="Engine"
+				bind:checked={on}
+				onchange={() => playSound('switch')}
+			/>
 			<span class="title">Engine</span>
 		</label>
 		<span class="status" aria-live="polite">

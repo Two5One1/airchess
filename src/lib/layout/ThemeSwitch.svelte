@@ -1,7 +1,13 @@
 <script lang="ts">
 	import { appearance } from '#lib/appearance.svelte.js';
+	import { playSound } from '#lib/sound/sound.js';
 
 	const next = $derived(appearance.theme === 'day' ? 'Night' : 'Day');
+
+	function flip() {
+		appearance.toggle();
+		playSound(appearance.theme === 'day' ? 'day' : 'night');
+	}
 </script>
 
 <!-- A real switch: it flips between Day and Night and says which one is on. -->
@@ -12,7 +18,7 @@
 	aria-checked={appearance.theme === 'night'}
 	aria-label="Night theme"
 	title="Switch to {next}"
-	onclick={() => appearance.toggle()}
+	onclick={flip}
 >
 	<span class="track">
 		<span class="thumb">
